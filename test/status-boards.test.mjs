@@ -23,3 +23,12 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.i18n.json'))) 
 test('ps.i18n.json, the address the admin uses for Polish, matches pl.i18n.json', () => {
   assert.deepEqual(read('ps.i18n.json'), read('pl.i18n.json'));
 });
+
+// Boards join these to a time, left to right. Without marks a digit joins the Arabic before it: "حتى 11 AM" draws "11 حتى AM".
+// Open right-to-left, then space + left-to-right mark to keep the time whole. "for" embeds (202b) instead of isolating (2067):
+// the older boards print "reserved for 45 minutes" as one sentence, and an isolate swaps its halves.
+test('ar.i18n.json words joined to a time keep the time in order', () => {
+  const words = read('ar.i18n.json');
+  const open = { for: '‫', first_at: '⁧', first_meeting_at: '⁧', free_for: '⁧', free_until: '⁧', starts: '⁧', until: '⁧' };
+  assert.deepEqual(Object.keys(open).filter((k) => !words[k].startsWith(open[k]) || !words[k].endsWith(' ‎')), []);
+});
