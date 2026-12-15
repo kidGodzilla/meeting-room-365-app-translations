@@ -42,6 +42,7 @@ Displays can use a translation file by reference by pasting the URL to the file 
 
 ### Polish
 `pl.i18n.json`  Contributed by Adam Sarzynski (stesar.pl)
+`ps.i18n.json`  Same file, at the address the admin uses
 
 ### Danish
 `da.i18n.json`  Contributed anonymously
