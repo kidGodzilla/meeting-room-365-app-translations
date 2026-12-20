@@ -1,0 +1,29 @@
+// A preset's theme_words translates the SDK room themes' phrases by their English (meeting-room-365-app's SDK, t9710).
+// test/theme-phrases.json lists them; `node scripts/theme-phrases.mjs <app checkout>` rewrites it when a theme's words change.
+// The SDK keeps a theme's English for a word that is missing, blank or lost a {variable}, so each of those is a gap.
+//   node --test
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const dir = new URL('../', import.meta.url);
+const read = (file) => JSON.parse(fs.readFileSync(new URL(file, dir), 'utf8'));
+const PHRASES = read('test/theme-phrases.json');
+// More join as their tables are written (t9712).
+const DONE = ['de.i18n.json'];
+const vars = (s) => (s.match(/\{\w+\}/g) || []).sort();
+
+for (const file of DONE) {
+  test(`${file} translates every theme phrase`, () => {
+    const table = read(file).theme_words;
+    assert.equal(typeof table, 'object', 'no theme_words');
+    assert.deepEqual(PHRASES.filter((p) => typeof table[p] !== 'string' || !table[p].trim()), [], 'missing');
+    assert.deepEqual(PHRASES.filter((p) => table[p] && vars(p).join() !== vars(table[p]).join()), [], 'a {variable} lost or added');
+    assert.deepEqual(Object.keys(table).filter((p) => !PHRASES.includes(p)), [], 'not a theme phrase any more');
+  });
+
+  // The booking form on the live app stopped at the first word that wasn't text until t9717.
+  test(`${file} keeps theme_words last`, () => {
+    assert.equal(Object.keys(read(file)).at(-1), 'theme_words');
+  });
+}
