@@ -12,10 +12,13 @@ if (!app) throw new Error('usage: node scripts/theme-phrases.mjs <meeting-room-3
 const phrases = new Set();
 for (const theme of THEMES) {
   const source = fs.readFileSync(path.join(app, 'public', theme, 'i18n.jsx'), 'utf8');
-  const bank = source.match(/const \w+_EN = (\{[\s\S]*?\n\});/);
-  if (!bank) throw new Error(`${theme}: no English word bank`);
-  for (const english of Object.values(vm.runInNewContext(`(${bank[1]})`, {}))) {
-    if (typeof english === 'string' && /\p{L}/u.test(english)) phrases.add(english);
+  // The bank, plus any lines added to it later (Cumulus's voice lines: Object.assign(CUMULUS_EN, {...})).
+  const banks = [...source.matchAll(/(?:const \w+_EN = |Object\.assign\(\w+_EN, )(\{[\s\S]*?\n\})/g)];
+  if (!banks.length) throw new Error(`${theme}: no English word bank`);
+  for (const bank of banks) {
+    for (const english of Object.values(vm.runInNewContext(`(${bank[1]})`, {}))) {
+      if (typeof english === 'string' && /\p{L}/u.test(english)) phrases.add(english);
+    }
   }
 }
 const list = [...phrases].sort((a, b) => a.localeCompare(b, 'en'));
