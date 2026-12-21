@@ -8,8 +8,9 @@ import fs from 'node:fs';
 const dir = new URL('../', import.meta.url);
 const read = (file) => JSON.parse(fs.readFileSync(new URL(file, dir), 'utf8'));
 const PLACEHOLDERS = { dur_h_m: ['h', 'm'], dur_h: ['h'], dur_m: ['m'], dur_elapsed: ['dur'], dur_left: ['dur'], starts_in: ['dur'] };
+const presets = fs.readdirSync(dir).filter((f) => f.endsWith('.i18n.json'));
 
-for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.i18n.json'))) {
+for (const file of presets) {
   test(`${file} has the board duration phrases`, () => {
     const words = read(file);
     for (const [key, names] of Object.entries(PLACEHOLDERS)) {
@@ -41,3 +42,16 @@ test('ar.i18n.json isolates each duration phrase right to left', () => {
   const ar = read('ar.i18n.json');
   for (const key of Object.keys(PLACEHOLDERS)) assert.match(ar[key], /^\u2067.*\u2069$/u, key);
 });
+
+// Madison's progress row holds elapsed and left side by side. Rendered at 1280 and 1920,
+// 42 characters fit with a gap; Greek "απομένουν" (46) ran past the card edge.
+const ROW_MAX = 42;
+for (const file of presets) {
+  test(`${file}: worst-case progress row fits Madison's card`, () => {
+    const p = read(file);
+    const dur = (m) => p.dur_h_m.replace('{h}', 1).replace('{m}', m);
+    const row = `${p.dur_elapsed.replace('{dur}', dur(12))}  ${p.dur_left.replace('{dur}', dur(48))}`;
+    const chars = [...row.replace(/[\u2067\u2069\u200e]/gu, '')].length;
+    assert.ok(chars <= ROW_MAX, `${chars} > ${ROW_MAX}: ${row}`);
+  });
+}

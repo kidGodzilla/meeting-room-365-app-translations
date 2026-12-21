@@ -188,7 +188,7 @@
   "dur_h": "{h} ώρ.",
   "dur_m": "{m} λεπ.",
   "dur_elapsed": "εδώ και {dur}",
-  "dur_left": "απομένουν {dur}",
+  "dur_left": "ακόμη {dur}",
   "starts_in": "σε {dur}",
   "closed": "Κλειστή",
   "rest_of_day": "υπόλοιπο της ημέρας",
