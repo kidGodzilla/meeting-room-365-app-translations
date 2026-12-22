@@ -10,7 +10,7 @@ const dir = new URL('../', import.meta.url);
 const read = (file) => JSON.parse(fs.readFileSync(new URL(file, dir), 'utf8'));
 const PHRASES = read('test/theme-phrases.json');
 // More join as their tables are written (t9712).
-const DONE = ['de.i18n.json'];
+const DONE = ['de.i18n.json', 'nl.i18n.json', 'da.i18n.json', 'at.i18n.json'];
 const vars = (s) => (s.match(/\{\w+\}/g) || []).sort();
 
 for (const file of DONE) {
