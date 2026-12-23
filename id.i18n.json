@@ -222,7 +222,7 @@
     "{n} chars · sent to facilities": "{n} karakter · dikirim ke fasilitas",
     "{n} events today": "{n} acara hari ini",
     "{n} hr": "{n} jam",
-    "{n} issue{plural} sent to facilities.": "Masalah terkirim ke fasilitas: {n}.{plural}",
+    "{n} issue{plural} sent to facilities.": "Masalah terkirim ke fasilitas: {n}.",
     "{n} left today": "{n} lagi hari ini",
     "{n} m²": "{n} m²",
     "{n} meetings": "{n} rapat",

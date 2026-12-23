@@ -222,7 +222,7 @@
     "{n} chars · sent to facilities": "{n}文字 · 施設担当に送信",
     "{n} events today": "本日の予定{n}件",
     "{n} hr": "{n}時間",
-    "{n} issue{plural} sent to facilities.": "{n}件の問題を施設担当に送信しました。{plural}",
+    "{n} issue{plural} sent to facilities.": "{n}件の問題を施設担当に送信しました。",
     "{n} left today": "本日あと{n}件",
     "{n} m²": "{n} m²",
     "{n} meetings": "会議{n}件",

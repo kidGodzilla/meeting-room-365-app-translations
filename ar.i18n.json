@@ -222,7 +222,7 @@
     "{n} chars · sent to facilities": "{n} حرفًا · يُرسل إلى المرافق",
     "{n} events today": "{n} أحداث اليوم",
     "{n} hr": "{n} س",
-    "{n} issue{plural} sent to facilities.": "تم إرسال البلاغات ({n}) إلى المرافق.{plural}",
+    "{n} issue{plural} sent to facilities.": "تم إرسال البلاغات ({n}) إلى المرافق.",
     "{n} left today": "متبقٍ {n} اليوم",
     "{n} m²": "{n} م²",
     "{n} meetings": "{n} اجتماعات",

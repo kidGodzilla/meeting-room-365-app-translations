@@ -222,7 +222,7 @@
     "{n} chars · sent to facilities": "Символов: {n} · будет отправлено в АХО",
     "{n} events today": "Событий сегодня: {n}",
     "{n} hr": "{n} ч",
-    "{n} issue{plural} sent to facilities.": "Отправлено в АХО заявок: {n}.{plural}",
+    "{n} issue{plural} sent to facilities.": "Отправлено в АХО заявок: {n}.",
     "{n} left today": "Ещё сегодня: {n}",
     "{n} m²": "{n} м²",
     "{n} meetings": "Встреч: {n}",

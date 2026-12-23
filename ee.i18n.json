@@ -222,7 +222,7 @@
     "{n} chars · sent to facilities": "{n} märki · saadetakse haldusele",
     "{n} events today": "Täna {n} sündmust",
     "{n} hr": "{n} t",
-    "{n} issue{plural} sent to facilities.": "Haldusele saadetud teateid: {n}.{plural}",
+    "{n} issue{plural} sent to facilities.": "Haldusele saadetud teateid: {n}.",
     "{n} left today": "Täna veel {n}",
     "{n} m²": "{n} m²",
     "{n} meetings": "{n} koosolekut",

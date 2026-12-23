@@ -222,7 +222,7 @@
     "{n} chars · sent to facilities": "{n} karakter · teknik ekibe iletilir",
     "{n} events today": "Bugün {n} etkinlik",
     "{n} hr": "{n} sa",
-    "{n} issue{plural} sent to facilities.": "Teknik ekibe iletilen sorun: {n}.{plural}",
+    "{n} issue{plural} sent to facilities.": "Teknik ekibe iletilen sorun: {n}.",
     "{n} left today": "Bugün {n} tane kaldı",
     "{n} m²": "{n} m²",
     "{n} meetings": "{n} toplantı",

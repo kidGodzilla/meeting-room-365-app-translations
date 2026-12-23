@@ -222,7 +222,7 @@
     "{n} chars · sent to facilities": "Znaki: {n} · trafi do obsługi",
     "{n} events today": "Wydarzenia dzisiaj: {n}",
     "{n} hr": "{n} godz.",
-    "{n} issue{plural} sent to facilities.": "Do obsługi wysłano: {n} ticket{plural}.",
+    "{n} issue{plural} sent to facilities.": "Zgłoszenia wysłane do obsługi: {n}.",
     "{n} left today": "Jeszcze dziś: {n}",
     "{n} m²": "{n} m²",
     "{n} meetings": "Spotkania: {n}",
